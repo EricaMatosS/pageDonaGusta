@@ -89,11 +89,12 @@
             background: linear-gradient(rgba(45, 24, 14, 0.65), rgba(45, 24, 14, 0.65)), 
                         url("donagusta_novo.jpeg") no-repeat center center/cover;
             background-color: var(--cor-escura);
-            height: 80vh;
+            min-height: 80vh;
             display: flex;
             align-items: center;
             text-align: center;
             color: #fff;
+            padding: 50px 0;
         }
 
         .hero-content h1 {
@@ -110,9 +111,17 @@
         }
 
         /* --- BOTÕES REDES SOCIAIS E DELIVERY --- */
-        .social-buttons {
+        .action-groups {
             display: flex;
-            gap: 15px;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .social-buttons,
+        .delivery-buttons {
+            display: flex;
+            gap: 14px;
             justify-content: center;
             flex-wrap: wrap;
         }
@@ -120,8 +129,9 @@
         .btn-social {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
-            padding: 12px 25px;
+            padding: 12px 24px;
             border-radius: 50px;
             color: #fff;
             text-decoration: none;
@@ -372,7 +382,29 @@
         @media (max-width: 768px) {
             .hero-content h1 { font-size: 2.5rem; }
             .nav-links { display: none; }
-            .hero { height: 90vh; }
+            .hero { min-height: auto; padding: 65px 0; }
+            .social-buttons {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                gap: 12px;
+            }
+            .social-buttons .btn-social {
+                width: 100%;
+                max-width: 290px;
+            }
+            .delivery-buttons {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                width: 100%;
+                max-width: 290px;
+                gap: 10px;
+            }
+            .delivery-buttons .btn-social {
+                width: 100%;
+                padding: 11px 14px;
+                font-size: 0.95rem;
+            }
             .map-container { grid-template-columns: 1fr; gap: 25px; padding: 20px; }
             .map-frame { height: 280px; }
         }
@@ -399,22 +431,27 @@
             <h1>Padaria Dona Gusta</h1>
             <p>O cheirinho de pão quentinho e o sabor único do nosso café artesanal.</p>
             
-            <div class="social-buttons">
-                <a href="https://api.whatsapp.com/send?phone=5538991206051&text=oi" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="btn-social btn-whatsapp">
-                    <i class="fab fa-whatsapp"></i> Faça seu Pedido
-                </a>
-                <a href="https://www.instagram.com/donagustapadaria/" target="_blank" rel="noopener noreferrer" class="btn-social btn-instagram">
-                    <i class="fab fa-instagram"></i> Siga no Instagram
-                </a>
-                <a href="https://www.tiktok.com/@donagustapadaria?lang=en" target="_blank" rel="noopener noreferrer" class="btn-social btn-tiktok">
-                    <i class="fab fa-tiktok"></i> Assista no TikTok
-                </a>
-                <a href="https://www.ifood.com.br/delivery/montes-claros-mg/dona-gusta-padaria-jardim-brasil/254cc1b0-48b7-40a4-ba44-16147d0fcad8" target="_blank" rel="noopener noreferrer" class="btn-social btn-ifood">
-                    <i class="fas fa-motorcycle"></i> iFood
-                </a>
-                <a href="https://oia.99app.com/dlp9/aX67Bp" target="_blank" rel="noopener noreferrer" class="btn-social btn-99food">
-                    <i class="fas fa-bag-shopping"></i> 99Food
-                </a>
+            <div class="action-groups">
+                <div class="social-buttons">
+                    <a href="https://api.whatsapp.com/send?phone=5538991206051&text=oi" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="btn-social btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> Faça seu Pedido
+                    </a>
+                    <a href="https://www.instagram.com/donagustapadaria/" target="_blank" rel="noopener noreferrer" class="btn-social btn-instagram">
+                        <i class="fab fa-instagram"></i> Siga no Instagram
+                    </a>
+                    <a href="https://www.tiktok.com/@donagustapadaria?lang=en" target="_blank" rel="noopener noreferrer" class="btn-social btn-tiktok">
+                        <i class="fab fa-tiktok"></i> Assista no TikTok
+                    </a>
+                </div>
+
+                <div class="delivery-buttons">
+                    <a href="https://www.ifood.com.br/delivery/montes-claros-mg/dona-gusta-padaria-jardim-brasil/254cc1b0-48b7-40a4-ba44-16147d0fcad8" target="_blank" rel="noopener noreferrer" class="btn-social btn-ifood">
+                        <i class="fas fa-motorcycle"></i> iFood
+                    </a>
+                    <a href="https://oia.99app.com/dlp9/aX67Bp" target="_blank" rel="noopener noreferrer" class="btn-social btn-99food">
+                        <i class="fas fa-bag-shopping"></i> 99Food
+                    </a>
+                </div>
             </div>
         </div>
     </section>
